@@ -1,0 +1,15 @@
+{
+  "name": "yemek-siparis-sistemi",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lokanta yemek sipariş sistemi",
+  "engines": {
+    "node": ">=18.x"
+  },
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

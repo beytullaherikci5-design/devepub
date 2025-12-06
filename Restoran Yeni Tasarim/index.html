@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran - Menü</title>
+    <link rel="stylesheet" href="public/style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="customer-panel" class="panel">
+            <div class="restaurant-header">
+                <img src="images/logo.png" alt="DeVe Coffee & Pub" class="restaurant-logo" onerror="this.style.display='none'">
+                <div class="restaurant-name">DeVe Coffee & Pub</div>
+            </div>
+            <div class="table-info" id="table-info"></div>
+            <h1>🍽️ Menümüz</h1>
+            <div id="menu-items"></div>
+            <div id="cart">
+                <h3>🛒 Sepetim</h3>
+                <div id="cart-items"></div>
+                <button id="order-btn">Sipariş Ver</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="src/data/menu.js"></script>
+    <script src="src/api-client.js"></script>
+    <script src="src/components/stock.js"></script>
+    <script src="src/components/cart.js"></script>
+    <script src="src/pages/customer.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const tableNumber = urlParams.get('masa') || 'Bilinmiyor';
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            document.getElementById('table-info').textContent = `Masa: ${tableNumber}`;
+            
+            await loadStockFromDB();
+            
+            cart = loadFromDatabase('cart');
+            loadCustomerPanel();
+            document.getElementById('order-btn').addEventListener('click', createOrder);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug - Vercel Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f0f0f0; }
+        .box { background: white; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Vercel Deployment Debug</h1>
+    
+    <div class="box">
+        <h2>1. Static Files Test</h2>
+        <p id="static-test">✅ HTML çalışıyor!</p>
+    </div>
+    
+    <div class="box">
+        <h2>2. API Test</h2>
+        <button onclick="testOrders()">Test /api/orders</button>
+        <button onclick="testStock()">Test /api/stock</button>
+        <pre id="api-result"></pre>
+    </div>
+    
+    <div class="box">
+        <h2>3. Environment Check</h2>
+        <p>Hostname: <span id="hostname"></span></p>
+        <p>Protocol: <span id="protocol"></span></p>
+    </div>
+    
+    <script>
+        document.getElementById('hostname').textContent = window.location.hostname;
+        document.getElementById('protocol').textContent = window.location.protocol;
+        
+        async function testOrders() {
+            const result = document.getElementById('api-result');
+            result.textContent = 'Testing /api/orders...';
+            
+            try {
+                const response = await fetch('/api/orders');
+                const data = await response.json();
+                result.textContent = '✅ SUCCESS!\n' + JSON.stringify(data, null, 2);
+                result.className = 'success';
+            } catch (error) {
+                result.textContent = '❌ ERROR!\n' + error.message;
+                result.className = 'error';
+            }
+        }
+        
+        async function testStock() {
+            const result = document.getElementById('api-result');
+            result.textContent = 'Testing /api/stock...';
+            
+            try {
+                const response = await fetch('/api/stock');
+                const data = await response.json();
+                result.textContent = '✅ SUCCESS!\n' + JSON.stringify(data, null, 2);
+                result.className = 'success';
+            } catch (error) {
+                result.textContent = '❌ ERROR!\n' + error.message;
+                result.className = 'error';
+            }
+        }
+    </script>
+</body>
+</html>
